@@ -1,0 +1,47 @@
+{{template "haut" .}}
+
+<h1>Comparer deux Pokémon</h1>
+
+<form class="filtres" method="get" action="/comparer">
+	<div class="champ petit">
+		<label for="a">Numéro A</label>
+		<input type="number" id="a" name="a" min="1" value="{{.ValA}}" required>
+	</div>
+	<div class="champ petit">
+		<label for="b">Numéro B</label>
+		<input type="number" id="b" name="b" min="1" value="{{.ValB}}" required>
+	</div>
+	<div class="boutons"><button type="submit">Comparer</button></div>
+</form>
+
+{{if .A}}
+<table class="comparaison">
+	<caption class="invisible">Comparaison de {{.A.Nom.FR}} et {{.B.Nom.FR}}</caption>
+	<thead>
+		<tr><th scope="col"></th>
+			<th scope="col"><a href="/pokemon/{{.A.ID}}">{{.A.Nom.FR}}</a></th>
+			<th scope="col"><a href="/pokemon/{{.B.ID}}">{{.B.Nom.FR}}</a></th></tr>
+	</thead>
+	<tbody>
+		<tr><th scope="row">Image</th>
+			<td><img src="{{.A.Sprites.Normal}}" alt="{{.A.Nom.FR}}" width="150" height="150"></td>
+			<td><img src="{{.B.Sprites.Normal}}" alt="{{.B.Nom.FR}}" width="150" height="150"></td></tr>
+		<tr><th scope="row">Génération</th><td>{{.A.Generation}}</td><td>{{.B.Generation}}</td></tr>
+		<tr><th scope="row">Types</th><td>{{.A.TypesTexte}}</td><td>{{.B.TypesTexte}}</td></tr>
+		<tr><th scope="row">Catégorie</th><td>{{.A.Categorie}}</td><td>{{.B.Categorie}}</td></tr>
+		<tr><th scope="row">Taille</th><td>{{.A.Taille}}</td><td>{{.B.Taille}}</td></tr>
+		<tr><th scope="row">Poids</th><td>{{.A.Poids}}</td><td>{{.B.Poids}}</td></tr>
+		<tr><th scope="row">PV</th><td>{{.A.Stats.PV}}</td><td>{{.B.Stats.PV}}</td></tr>
+		<tr><th scope="row">Attaque</th><td>{{.A.Stats.Attaque}}</td><td>{{.B.Stats.Attaque}}</td></tr>
+		<tr><th scope="row">Défense</th><td>{{.A.Stats.Defense}}</td><td>{{.B.Stats.Defense}}</td></tr>
+		<tr><th scope="row">Attaque spéciale</th><td>{{.A.Stats.AttSpe}}</td><td>{{.B.Stats.AttSpe}}</td></tr>
+		<tr><th scope="row">Défense spéciale</th><td>{{.A.Stats.DefSpe}}</td><td>{{.B.Stats.DefSpe}}</td></tr>
+		<tr><th scope="row">Vitesse</th><td>{{.A.Stats.Vitesse}}</td><td>{{.B.Stats.Vitesse}}</td></tr>
+		<tr><th scope="row">Total</th><td><strong>{{.A.Total}}</strong></td><td><strong>{{.B.Total}}</strong></td></tr>
+	</tbody>
+</table>
+{{else}}
+<p>Choisis deux numéros du Pokédex (par exemple <a href="/comparer?a=1&amp;b=4">Bulbizarre et Salamèche</a>).</p>
+{{end}}
+
+{{template "bas"}}

@@ -1,0 +1,26 @@
+{{template "haut" .}}
+
+<h1>Favoris</h1>
+<p>La liste est commune à tous les visiteurs et enregistrée sur le serveur.</p>
+
+{{if .Pokemons}}
+<div class="grille">
+{{range .Pokemons}}
+	<article class="carte">
+		<img src="{{.Sprites.Normal}}" alt="{{.Nom.FR}}" width="150" height="150" loading="lazy">
+		<p class="numero">n° {{.ID}}</p>
+		<h2><a href="/pokemon/{{.ID}}">{{.Nom.FR}}</a></h2>
+		<p>{{template "types" .Types}}</p>
+		<form method="post" action="/favoris">
+			<input type="hidden" name="id" value="{{.ID}}">
+			<input type="hidden" name="retour" value="/favoris">
+			<button class="favori actif" name="action" value="retirer" aria-label="Retirer {{.Nom.FR}} des favoris">★ Retirer</button>
+		</form>
+	</article>
+{{end}}
+</div>
+{{else}}
+<p class="vide">Aucun favori pour l'instant. Ajoute des Pokémon depuis le <a href="/catalogue">Pokédex</a>.</p>
+{{end}}
+
+{{template "bas"}}

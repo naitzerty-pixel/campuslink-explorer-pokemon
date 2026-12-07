@@ -1,0 +1,235 @@
+/* Couleurs : thème clair par défaut, sombre si l'appareil le demande (bonus B1). */
+:root {
+	--fond: #f7f5f2;
+	--surface: #ffffff;
+	--texte: #1d2321;
+	--discret: #55605b;
+	--bordure: #d5dbd5;
+	--accent: #c0392b;
+	--accent-texte: #ffffff;
+	--lien: #b03024;
+	--mort: #b3261e;
+	--secours-fond: #fff4ce;
+	--secours-texte: #5c4300;
+	--barre: #e04a3a;
+	--focus: #2f6fd6;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--fond: #121614;
+		--surface: #1c2220;
+		--texte: #e8ece9;
+		--discret: #a9b4ae;
+		--bordure: #34403b;
+		--accent: #ff7a6b;
+		--accent-texte: #2a0d0a;
+		--lien: #ff9d91;
+		--mort: #ff8a80;
+		--secours-fond: #4a3b00;
+		--secours-texte: #ffe9a3;
+		--barre: #ff7a6b;
+	}
+}
+
+* { box-sizing: border-box; }
+
+body {
+	margin: 0;
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	line-height: 1.5;
+	background: var(--fond);
+	color: var(--texte);
+}
+
+a { color: var(--lien); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+	outline: 3px solid var(--focus);
+	outline-offset: 2px;
+}
+
+/* Lien « Aller au contenu », visible seulement au clavier (bonus B2). */
+.evitement { position: absolute; left: -9999px; }
+.evitement:focus { left: 1rem; top: 1rem; background: var(--surface); padding: .5rem 1rem; z-index: 10; }
+.invisible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: .5rem 1.5rem;
+	padding: .8rem 1.5rem;
+	background: var(--surface);
+	border-bottom: 1px solid var(--bordure);
+}
+.marque { font-weight: 700; font-size: 1.2rem; text-decoration: none; color: var(--texte); }
+.marque span { color: var(--accent); }
+nav { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+nav a { text-decoration: none; padding: .2rem 0; }
+nav a:hover { text-decoration: underline; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 1.5rem 16px 3rem; }
+
+footer {
+	padding: 1.2rem 1.5rem;
+	border-top: 1px solid var(--bordure);
+	color: var(--discret);
+	font-size: .9rem;
+	text-align: center;
+}
+
+.secours {
+	margin: 0;
+	padding: .7rem 1.5rem;
+	background: var(--secours-fond);
+	color: var(--secours-texte);
+	font-weight: 600;
+	text-align: center;
+}
+
+.intro { font-size: 1.1rem; max-width: 60ch; }
+
+.chiffres { display: flex; flex-wrap: wrap; gap: 1rem; padding: 0; list-style: none; }
+.chiffres li {
+	flex: 1 1 140px;
+	padding: 1rem;
+	background: var(--surface);
+	border: 1px solid var(--bordure);
+	border-radius: 10px;
+}
+.chiffres strong { display: block; font-size: 2rem; color: var(--accent); }
+
+.actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+.bouton, button {
+	display: inline-block;
+	padding: .55rem 1.1rem;
+	border: 1px solid var(--accent);
+	border-radius: 8px;
+	background: var(--accent);
+	color: var(--accent-texte);
+	font: inherit;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+}
+.bouton.secondaire { background: transparent; color: var(--lien); }
+
+/* Formulaire de recherche et filtres */
+.filtres {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: .8rem 1rem;
+	padding: 1rem;
+	background: var(--surface);
+	border: 1px solid var(--bordure);
+	border-radius: 10px;
+}
+.champ { display: flex; flex-direction: column; flex: 1 1 140px; }
+.champ.large { flex: 2 1 260px; }
+.champ.petit { flex: 0 1 110px; }
+label { font-size: .85rem; color: var(--discret); margin-bottom: .2rem; }
+input, select {
+	padding: .45rem .5rem;
+	border: 1px solid var(--bordure);
+	border-radius: 6px;
+	background: var(--fond);
+	color: var(--texte);
+	font: inherit;
+	width: 100%;
+}
+.boutons { display: flex; align-items: center; gap: 1rem; }
+
+.resume { margin: 1rem 0; }
+.vide { padding: 2rem; text-align: center; background: var(--surface); border-radius: 10px; }
+
+/* Cartes des Pokémon */
+.grille {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+	gap: 1rem;
+}
+.carte {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 1rem;
+	text-align: center;
+	background: var(--surface);
+	border: 1px solid var(--bordure);
+	border-radius: 10px;
+}
+.carte img { border-radius: 8px; max-width: 100%; height: auto; }
+.carte h2 { font-size: 1.05rem; margin: .6rem 0 .2rem; }
+.carte p { margin: .2rem 0; }
+.carte form { margin-top: auto; padding-top: .5rem; }
+
+
+button.favori { padding: .3rem .8rem; background: transparent; color: var(--lien); font-size: .9rem; }
+button.favori.actif { background: var(--accent); color: var(--accent-texte); }
+
+.pagination {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 1.5rem;
+	margin: 1.5rem 0;
+}
+.pagination .inactif { color: var(--discret); }
+
+/* Graphiques SVG */
+.graphique {
+	margin: 1rem 0;
+	padding: 1rem;
+	background: var(--surface);
+	border: 1px solid var(--bordure);
+	border-radius: 10px;
+}
+.graphique h2 { font-size: 1.05rem; margin-top: 0; }
+.svg-graphique { width: 100%; max-width: 640px; height: auto; display: block; }
+.svg-graphique .libelle { fill: var(--discret); font-size: 13px; }
+.svg-graphique .valeur { fill: var(--texte); font-size: 13px; font-weight: 600; }
+.svg-graphique .barre { fill: var(--barre); }
+.svg-graphique .axe { stroke: var(--bordure); stroke-width: 1.5; }
+.svg-graphique .trace { fill: none; stroke: var(--barre); stroke-width: 2.5; }
+.svg-graphique .point { fill: var(--surface); stroke: var(--barre); stroke-width: 2; }
+.legende { color: var(--discret); font-size: .9rem; }
+.deux-colonnes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 1rem; }
+
+/* Fiche */
+.surtitre { color: var(--discret); }
+.fiche { display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start; }
+.fiche img { border-radius: 12px; max-width: 100%; height: auto; }
+.fiche h1 { margin-top: 0; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1rem; }
+dt { font-weight: 600; color: var(--discret); }
+dd { margin: 0; }
+.episodes { columns: 2 280px; padding-left: 1.5rem; }
+.episodes li { break-inside: avoid; margin-bottom: .2rem; }
+
+/* Comparateur */
+.comparaison { width: 100%; margin-top: 1.5rem; border-collapse: collapse; background: var(--surface); }
+.comparaison th, .comparaison td { padding: .6rem; border: 1px solid var(--bordure); text-align: left; vertical-align: top; }
+.comparaison img { border-radius: 8px; max-width: 100%; height: auto; }
+
+.erreur { padding: 2rem 0; text-align: center; }
+.erreur h1 { font-size: 2.5rem; color: var(--mort); }
+
+/* Types et numéros du Pokédex */
+.numero { color: var(--discret); font-size: .85rem; margin: .4rem 0 0; }
+.types { display: inline-flex; flex-wrap: wrap; gap: .3rem; justify-content: center; }
+.type {
+	display: inline-flex;
+	align-items: center;
+	gap: .25rem;
+	padding: .05rem .55rem .05rem .2rem;
+	border: 1px solid var(--bordure);
+	border-radius: 999px;
+	background: var(--fond);
+	font-size: .85rem;
+	font-weight: 600;
+}
+.type img { border-radius: 50%; }
+.images { text-align: center; }
+.images p { margin: .5rem 0 0; }

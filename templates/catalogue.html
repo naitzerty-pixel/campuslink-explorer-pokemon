@@ -1,0 +1,85 @@
+{{template "haut" .}}
+
+<h1>Le Pokédex</h1>
+
+<form class="filtres" method="get" action="/catalogue">
+	<div class="champ large">
+		<label for="q">Recherche (nom français, anglais ou catégorie)</label>
+		<input type="search" id="q" name="q" value="{{.C.Recherche}}" maxlength="100" placeholder="ex. pikachu, dragon, souris…">
+	</div>
+	<div class="champ">
+		<label for="gen">Génération</label>
+		<select id="gen" name="gen">{{range .OptGen}}<option value="{{if ne .Valeur "0"}}{{.Valeur}}{{end}}"{{if .Choisi}} selected{{end}}>{{.Libelle}}</option>{{end}}</select>
+	</div>
+	<div class="champ">
+		<label for="type">Type</label>
+		<select id="type" name="type">{{range .OptType}}<option value="{{.Valeur}}"{{if .Choisi}} selected{{end}}>{{.Libelle}}</option>{{end}}</select>
+	</div>
+	<div class="champ">
+		<label for="sexe">Sexe</label>
+		<select id="sexe" name="sexe">{{range .OptSexe}}<option value="{{.Valeur}}"{{if .Choisi}} selected{{end}}>{{.Libelle}}</option>{{end}}</select>
+	</div>
+	<div class="champ petit">
+		<label for="statmin">Total stats min.</label>
+		<input type="number" id="statmin" name="statmin" min="0" max="1000" value="{{if ge .C.StatMin 0}}{{.C.StatMin}}{{end}}">
+	</div>
+	<div class="champ petit">
+		<label for="statmax">Total stats max.</label>
+		<input type="number" id="statmax" name="statmax" min="0" max="1000" value="{{if ge .C.StatMax 0}}{{.C.StatMax}}{{end}}">
+	</div>
+	<div class="champ">
+		<label for="tri">Trier par</label>
+		<select id="tri" name="tri">{{range .OptTri}}<option value="{{.Valeur}}"{{if .Choisi}} selected{{end}}>{{.Libelle}}</option>{{end}}</select>
+	</div>
+	<div class="champ petit">
+		<label for="parpage">Par page</label>
+		<select id="parpage" name="parpage">{{range .OptParPage}}<option value="{{.Valeur}}"{{if .Choisi}} selected{{end}}>{{.Libelle}}</option>{{end}}</select>
+	</div>
+	<div class="boutons">
+		<button type="submit">Appliquer</button>
+		<a href="/catalogue">Réinitialiser</a>
+	</div>
+</form>
+
+<p class="resume">
+	<strong>{{.NbResultats}}</strong> résultat(s) sur {{.Total}} Pokémon
+	{{if .NbResultats}}· <a href="{{.CSV}}">Télécharger la sélection (CSV)</a>{{end}}
+</p>
+
+{{if .NbResultats}}
+<section class="graphique" aria-label="Graphique de la sélection">
+	<h2>{{.Graphique.Titre}}</h2>
+	{{template "barres" .Graphique}}
+</section>
+
+<div class="grille">
+{{range .Pokemons}}
+	<article class="carte">
+		<img src="{{.Sprites.Normal}}" alt="{{.Nom.FR}}" width="150" height="150" loading="lazy">
+		<p class="numero">n° {{.ID}}</p>
+		<h2><a href="/pokemon/{{.ID}}">{{.Nom.FR}}</a></h2>
+		<p>{{template "types" .Types}}</p>
+		<p>Total des stats : {{.Total}}</p>
+		<form method="post" action="/favoris">
+			<input type="hidden" name="id" value="{{.ID}}">
+			<input type="hidden" name="retour" value="{{$.Retour}}">
+			{{if index $.Favoris .ID}}
+			<button class="favori actif" name="action" value="retirer" aria-label="Retirer {{.Nom.FR}} des favoris">★ Favori</button>
+			{{else}}
+			<button class="favori" name="action" value="ajouter" aria-label="Ajouter {{.Nom.FR}} aux favoris">☆ Ajouter</button>
+			{{end}}
+		</form>
+	</article>
+{{end}}
+</div>
+
+<nav class="pagination" aria-label="Pagination">
+	{{if .Precedent}}<a href="{{.Precedent}}" rel="prev">← Précédent</a>{{else}}<span class="inactif">← Précédent</span>{{end}}
+	<span>Page {{.C.Page}} / {{.NbPages}}</span>
+	{{if .Suivant}}<a href="{{.Suivant}}" rel="next">Suivant →</a>{{else}}<span class="inactif">Suivant →</span>{{end}}
+</nav>
+{{else}}
+<p class="vide">Aucun Pokémon ne correspond à ces critères. Essaie une autre recherche ou <a href="/catalogue">réinitialise les filtres</a>.</p>
+{{end}}
+
+{{template "bas"}}

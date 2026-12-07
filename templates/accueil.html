@@ -1,0 +1,18 @@
+{{template "haut" .}}
+
+<h1>Bienvenue dans le monde des Pokémon</h1>
+<p class="intro">Découvre tous les Pokémon : leurs types, leurs statistiques, leurs évolutions et leurs points faibles.</p>
+
+<ul class="chiffres">
+	<li><strong>{{.Nombre}}</strong> Pokémon</li>
+	<li><strong>{{.Types}}</strong> types</li>
+	<li><strong>{{.Generations}}</strong> générations</li>
+	<li><strong>{{.Moyenne}}</strong> de total des stats en moyenne</li>
+</ul>
+
+<p class="actions">
+	<a class="bouton" href="/catalogue">Ouvrir le Pokédex →</a>
+	<a class="bouton secondaire" href="/decouverte">Un Pokémon au hasard</a>
+</p>
+
+{{template "bas"}}

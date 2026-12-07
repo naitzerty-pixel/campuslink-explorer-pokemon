@@ -1,0 +1,23 @@
+{{template "haut" .}}
+
+<h1>Statistiques</h1>
+<p>Graphiques calculés par le serveur à partir de tous les Pokémon.</p>
+
+<section class="graphique">
+	<h2>{{.Courbe.Titre}}</h2>
+	{{template "courbe" .Courbe}}
+	<p class="legende">Axe horizontal : numéro de la génération. Survole un point pour voir la valeur.</p>
+</section>
+
+<div class="deux-colonnes">
+	<section class="graphique">
+		<h2>{{.Types.Titre}}</h2>
+		{{template "barres" .Types}}
+	</section>
+	<section class="graphique">
+		<h2>{{.Generations.Titre}}</h2>
+		{{template "barres" .Generations}}
+	</section>
+</div>
+
+{{template "bas"}}

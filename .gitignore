@@ -1,0 +1,6 @@
+pokemon-explorer
+pokemon-explorer.exe
+.env
+*.key
+data/favoris.json
+data/*.tmp

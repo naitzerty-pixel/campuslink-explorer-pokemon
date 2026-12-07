@@ -1,0 +1,20 @@
+{{define "barres"}}
+<svg class="svg-graphique" viewBox="0 0 {{.Largeur}} {{.Hauteur}}" role="img" aria-label="{{.Titre}}">
+	{{range .Barres}}
+	<text class="libelle" x="160" y="{{.YTexte}}" text-anchor="end">{{.Libelle}}</text>
+	<rect class="barre" x="170" y="{{.Y}}" width="{{.Largeur}}" height="20" rx="3"><title>{{.Libelle}} : {{.Valeur}}</title></rect>
+	<text class="valeur" x="{{.XValeur}}" y="{{.YTexte}}">{{.Valeur}}</text>
+	{{end}}
+</svg>
+{{end}}
+
+{{define "courbe"}}
+<svg class="svg-graphique" viewBox="0 0 {{.Largeur}} {{.Hauteur}}" role="img" aria-label="{{.Titre}}">
+	<line class="axe" x1="{{.Gauche}}" y1="{{.Bas}}" x2="{{.Droite}}" y2="{{.Bas}}"/>
+	<line class="axe" x1="{{.Gauche}}" y1="{{.Haut}}" x2="{{.Gauche}}" y2="{{.Bas}}"/>
+	{{range .ReperesY}}<text class="libelle" x="{{.X}}" y="{{.Y}}" text-anchor="end">{{.Texte}}</text>{{end}}
+	{{range .ReperesX}}<text class="libelle" x="{{.X}}" y="{{.Y}}" text-anchor="middle">{{.Texte}}</text>{{end}}
+	<polyline class="trace" points="{{.Trace}}"/>
+	{{range .Points}}<circle class="point" cx="{{.X}}" cy="{{.Y}}" r="5"><title>{{.Libelle}} : {{.Valeur}} en moyenne</title></circle>{{end}}
+</svg>
+{{end}}

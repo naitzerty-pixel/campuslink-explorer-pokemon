@@ -1,0 +1,63 @@
+{{template "haut" .}}
+
+{{with .P}}
+{{if $.Decouverte}}<p class="surtitre">Pokémon tiré au hasard · <a href="/decouverte">En tirer un autre</a></p>{{end}}
+<div class="fiche">
+	<div class="images">
+		<img src="{{.Sprites.Normal}}" alt="{{.Nom.FR}}" width="300" height="300">
+		{{if .Sprites.Chromatique}}<p><img src="{{.Sprites.Chromatique}}" alt="{{.Nom.FR}} chromatique" width="120" height="120"><br><small>Version chromatique</small></p>{{end}}
+	</div>
+	<div>
+		<p class="numero">n° {{.ID}} · Génération {{.Generation}}</p>
+		<h1>{{.Nom.FR}}</h1>
+		<p class="surtitre">{{.Nom.EN}} (anglais) · {{.Nom.JP}} (japonais)</p>
+		<dl>
+			<dt>Catégorie</dt><dd>{{.Categorie}}</dd>
+			<dt>Type</dt><dd>{{template "types" .Types}}
+				{{if $.TypeNom}}<br><small>{{$.TypeNombre}} Pokémon ont le type {{$.TypeNom}}</small>{{end}}</dd>
+			<dt>Talents</dt><dd>{{range $i, $t := .Talents}}{{if $i}}, {{end}}{{$t.Nom}}{{if $t.Cache}} (caché){{end}}{{end}}</dd>
+			<dt>Taille</dt><dd>{{.Taille}}</dd>
+			<dt>Poids</dt><dd>{{.Poids}}</dd>
+			<dt>Sexe</dt><dd>{{.SexeFR}}</dd>
+			<dt>Taux de capture</dt><dd>{{.TauxCapture}} / 255</dd>
+		</dl>
+		<form method="post" action="/favoris">
+			<input type="hidden" name="id" value="{{.ID}}">
+			<input type="hidden" name="retour" value="{{$.Retour}}">
+			{{if $.Favori}}
+			<button class="favori actif" name="action" value="retirer">★ Retirer des favoris</button>
+			{{else}}
+			<button class="favori" name="action" value="ajouter">☆ Ajouter aux favoris</button>
+			{{end}}
+		</form>
+	</div>
+</div>
+
+<section class="graphique">
+	<h2>{{$.Stats.Titre}} · total {{.Total}}</h2>
+	{{template "barres" $.Stats}}
+</section>
+
+<div class="deux-colonnes">
+	<section>
+		<h2>Évolutions</h2>
+		{{if .Evolution}}
+		<ul>
+			{{range .Evolution.Avant}}<li>Évolue depuis <a href="/pokemon/{{.ID}}">{{.Nom}}</a> <small>({{.Condition}})</small></li>{{end}}
+			{{range .Evolution.Apres}}<li>Évolue en <a href="/pokemon/{{.ID}}">{{.Nom}}</a> <small>({{.Condition}})</small></li>{{end}}
+		</ul>
+		{{else}}
+		<p>Ce Pokémon n'évolue pas.</p>
+		{{end}}
+	</section>
+	<section>
+		<h2>Faiblesses et résistances</h2>
+		<p><strong>Faible contre :</strong> {{range $i, $r := .Faiblesses}}{{if $i}}, {{end}}{{$r.Nom}} {{$r.Texte}}{{else}}aucun type{{end}}</p>
+		<p><strong>Résiste à :</strong> {{range $i, $r := .Resiste}}{{if $i}}, {{end}}{{$r.Nom}} {{$r.Texte}}{{else}}aucun type{{end}}</p>
+	</section>
+</div>
+
+<p><a href="/comparer?a={{.ID}}&amp;b=25">Comparer avec Pikachu</a> · <a href="/catalogue">← Retour au Pokédex</a></p>
+{{end}}
+
+{{template "bas"}}
