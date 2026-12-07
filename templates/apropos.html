@@ -2,18 +2,18 @@
 
 <h1>À propos</h1>
 
-<h2>L'équipe</h2>
-<p>[Ton prénom ou pseudo].</p>
+<h2>L'auteur</h2>
+<p>Noa Thibault. Le code a été écrit avec l'aide de Claude (Anthropic), puis relu et testé ; le détail est dans le README.</p>
 
 <h2>Journal de bord</h2>
 <ol>
-	<li><strong>Une API en français.</strong> Nous avons choisi l'API Tyradex plutôt que PokéAPI : elle donne les noms en français, et la route <code>/pokemon</code> renvoie les 1 025 Pokémon en un seul appel (avec PokéAPI, il aurait fallu un appel par Pokémon).</li>
+	<li><strong>Une API en français.</strong> Le site utilise l'API Tyradex plutôt que PokéAPI : elle donne les noms en français, et la route <code>/pokemon</code> renvoie les 1 025 Pokémon en un seul appel (avec PokéAPI, il aurait fallu un appel par Pokémon).</li>
 	<li><strong>Un cache de 10 minutes.</strong> La liste complète pèse environ 1,6 Mo. Le serveur la garde en mémoire pendant 10 minutes au lieu de la redemander à chaque visite. Un verrou (<code>sync.Mutex</code>) empêche deux visiteurs de la modifier en même temps.</li>
-	<li><strong>Un « 404 » qui répond 200.</strong> Pour un numéro inconnu, l'API répond avec le code 200 et le texte <code>{"status": 404}</code>. Nous le repérons parce que le numéro du Pokémon reçu reste vide (0), et nous affichons alors notre page 404.</li>
+	<li><strong>Un « 404 » qui répond 200.</strong> Pour un numéro inconnu, l'API répond avec le code 200 et le texte <code>{"status": 404}</code>. Le site le repère parce que le numéro du Pokémon reçu reste vide (0), et affiche alors sa propre page 404.</li>
 	<li><strong>Une copie de secours.</strong> Après chaque chargement réussi, la liste est écrite dans <code>data/secours.json</code>. Si l'API tombe, le site affiche cette copie avec un bandeau. Sans copie, il répond 504 si l'API a mis trop de temps et 502 pour toute autre panne.</li>
 </ol>
 
 <h2>Avec une semaine de plus</h2>
-<p>Nous ajouterions la version anglaise du site, une page par type avec ses forces et ses faiblesses, et l'affichage des méga-évolutions et des formes régionales. Nous écririons aussi des tests sur les pages elles-mêmes (avec <code>httptest</code>).</p>
+<p>J'ajouterais la version anglaise du site, une page par type avec ses forces et ses faiblesses, et l'affichage des méga-évolutions et des formes régionales. J'écrirais aussi des tests sur les pages elles-mêmes (avec <code>httptest</code>).</p>
 
 {{template "bas"}}

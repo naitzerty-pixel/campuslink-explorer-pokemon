@@ -42,7 +42,7 @@ Options utiles pour la démonstration :
 | `GET /api/v1/types` (18 types) | retrouver le numéro du type principal du Pokémon |
 | `GET /api/v1/types/{id}` | le nombre de Pokémon qui partagent ce type, sur la fiche |
 
-La recherche, les filtres, le tri et la pagination sont programmés en Go : nous n'utilisons pas de filtre de l'API.
+La recherche, les filtres, le tri et la pagination sont programmés en Go : le site n'utilise pas de filtre de l'API.
 
 Particularité : pour un numéro inconnu, l'API répond **200** avec `{"status": 404}`. Le site le repère (le numéro reçu reste à 0) et affiche sa propre page 404. Le Pokémon n° 0 (« MissingNo. », un bug des premiers jeux) est retiré de la liste.
 
@@ -69,11 +69,9 @@ Particularité : pour un numéro inconnu, l'API répond **200** avec `{"status":
 
 ## 6. Qui a fait quoi, et l'usage de l'IA
 
-> **À compléter** avant le rendu.
+- **Noa Thibault** : projet réalisé seul — reprise du projet Rick and Morty, choix des fonctionnalités, demandes à l'IA, relecture du code, tests et rendu.
 
-- **[ton prénom]** : …
-
-**Usage de l'IA :** nous avons utilisé Claude (Anthropic) pour … (à décrire honnêtement : ce qui a été demandé, ce que vous avez relu, testé et compris). Toutes les fonctions ont été vérifiées avec le scénario de test ci-dessus et `go test`.
+**Usage de l'IA :** j'ai utilisé Claude (Anthropic) pour adapter mon projet Rick and Morty à une API Pokémon. Claude a proposé l'API Tyradex et a généré le code Go, les templates et le CSS. Je lui ai demandé une version simplifiée, au niveau d'un Bachelor 1 (sans génériques, avec un cache simple et des commentaires sur chaque étape), pour pouvoir comprendre et expliquer tout le code. J'ai relu les fichiers, testé les pages dans le navigateur, et vérifié le fonctionnement avec le scénario de test ci-dessus et `go test`.
 
 ## Source des données
 
